@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PackWise AI Chatbot</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f4f9; margin:0; padding:0;}
+    .header {background:#2a9d8f; color:white; padding:20px; text-align:center;}
+    .tagline {font-size:18px; margin-top:5px;}
+    .container {display:flex; flex-direction: row; height: calc(100vh - 100px);}
+    .chat-area {flex:1; padding:20px; display:flex; flex-direction:column; justify-content: space-between;}
+    .messages {overflow-y:auto; flex:1; border:1px solid #ddd; background:white; border-radius:8px; padding:10px;}
+    .message {margin:8px 0;}
+    .message.user {text-align:right; color:#333;}
+    .message.bot {text-align:left; color:#005f73;}
+    .input-area {margin-top:10px;}
+    .input-area input {width:80%; padding:10px; border:1px solid #ccc; border-radius:4px;}
+    .input-area button {padding:10px; background:#e76f51; color:white; border:none; border-radius:4px; cursor:pointer;}
+    .panel {width:300px; background:#fff; border-left:1px solid #ccc; padding:20px; display:flex; flex-direction: column;}
+    .plan-toggle {background:#264653; color:white; padding:10px; border:none; border-radius:4px; cursor:pointer; margin-bottom:10px;}
+    .steps {display:none; margin-top:10px; }
+    .steps ol {padding-left:20px;}
+    .assumptions {margin-top:auto; font-size:12px; color:#555; border-top:1px solid #ddd; padding-top:10px;}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>PackWise AI</h1>
+    <div class="tagline">Smart packaging & waste reduction assistant</div>
+  </div>
+
+  <div class="container">
+    <div class="chat-area">
+      <div class="messages" id="messages">
+        <div class="message bot">Hi! 👋 I’m PackWise AI — your packaging sustainability assistant. Ask me about footprint, cost, alternatives, recyclability, or eco-labels.</div>
+      </div>
+      <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type your message here..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <button class="plan-toggle" onclick="togglePlan()">View Plan</button>
+      <div class="steps" id="planSteps">
+        <h4>Agent Plan</h4>
+        <ol>
+          <li>Analyze SKU data and footprint</li>
+          <li>Suggest low-waste packaging alternatives</li>
+          <li>Generate supplier RFP & compliance reports</li>
+        </ol>
+      </div>
+      <div class="assumptions">
+        <p><strong>Assumptions:</strong></p>
+        <ul>
+          <li>Supplier databases are up-to-date</li>
+          <li>Cost neutrality achievable within ±5%</li>
+          <li>Eco-label messaging influences buyers</li>
+        </ul>
+        <p><em>Ethics note: Demo only — no real data stored.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePlan() {
+      const steps = document.getElementById('planSteps');
+      steps.style.display = (steps.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function sendMessage() {
+      const inputEl = document.getElementById('userInput');
+      const text = inputEl.value.trim();
+      if (!text) return;
+      addMessage(text, 'user');
+      inputEl.value = '';
+
+      // Simulated AI replies
+      setTimeout(() => {
+        const l = text.toLowerCase();
+        let reply = "Sorry, I didn’t understand that. Try asking about footprint, cost, or recyclability.";
+
+        // 1️⃣ Packaging footprint
+        if (l.includes('footprint') || l.includes('mass') || l.includes('weight')) {
+          reply = "Your SKU generates ~230 g of packaging waste with a recyclability score of 45%.";
+        }
+
+        // 2️⃣ Alternatives / Suggestions
+        else if (l.includes('alternative') || l.includes('suggest') || l.includes('recommend') || l.includes('material')) {
+          reply = "Consider switching to 60% rPET bottle + lighter carton; expected 18% reduction in packaging weight.";
+        }
+
+        // 3️⃣ Supplier / RFP / Reports
+        else if (l.includes('rfp') || l.includes('supplier') || l.includes('brief') || l.includes('report') || l.includes('compliance')) {
+          reply = "Generated supplier RFP and compliance report template. Ready for review.";
+        }
+
+        // 4️⃣ Recyclability info
+        else if (l.includes('recycle') || l.includes('recyclable')) {
+          reply = "This design is partially recyclable. Switch to mono-material packaging for better recovery (>80%).";
+        }
+
+        // 5️⃣ Cost impact
+        else if (l.includes('cost') || l.includes('price') || l.includes('saving')) {
+          reply = "Projected cost change: ±2%. Expected savings $0.05/unit through material optimization.";
+        }
+
+        // 6️⃣ Eco label / Claim
+        else if (l.includes('label') || l.includes('eco')) {
+          reply = "Eco-label generated: 'Contains 60% recycled content. Please recycle after use.'";
+        }
+
+        // 7️⃣ Consumer perception
+        else if (l.includes('customer') || l.includes('consumer') || l.includes('feedback')) {
+          reply = "Surveys show 75% of consumers prefer products with clear eco-packaging labels.";
+        }
+
+        // 8️⃣ Emission or carbon
+        else if (l.includes('carbon') || l.includes('emission')) {
+          reply = "Redesign reduces carbon footprint by ~12% across packaging lifecycle (Scope 3 estimate).";
+        }
+
+        addMessage(reply, 'bot');
+      }, 800);
+    }
+
+    function addMessage(text, who) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'message ' + who;
+      msgDiv.innerText = text;
+      const msgs = document.getElementById('messages');
+      msgs.appendChild(msgDiv);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+  </script>
+</body>
+</html>
